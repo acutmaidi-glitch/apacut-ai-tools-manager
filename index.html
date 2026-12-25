@@ -1,1 +1,234 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101729">
+<title>APACUT MAIDI AI TOOLS MANAGER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1120;color:#fff;
+ font-family:Arial,sans-serif;padding-bottom:85px
+}
+header{
+ padding:23px 18px;background:linear-gradient(135deg,#172b50,#101729);
+ border-bottom:1px solid #293750
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:#48b9ff}
+.sub{font-size:11px;color:#9aabc6;margin-top:7px}
+main{padding:18px;max-width:650px;margin:auto}
+.welcome{
+ padding:20px;border-radius:17px;
+ background:linear-gradient(120deg,#174a79,#252c56);
+ margin-bottom:23px
+}
+.welcome h2{margin:0 0 9px;font-size:21px}
+.welcome p{font-size:13px;color:#d4e6ff;line-height:1.6}
+.section{font-size:16px;margin:22px 0 13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+ background:#151f32;border:1px solid #293b56;
+ padding:16px 13px;border-radius:15px;min-height:155px
+}
+.symbol{font-size:27px;margin-bottom:13px}
+.card h3{font-size:15px;margin:0 0 7px}
+.card p{font-size:11px;color:#aab8ce;min-height:27px}
+button{
+ border:0;border-radius:9px;padding:11px;
+ background:#2587df;color:white;font-weight:bold;
+ cursor:pointer
+}
+.card button{width:100%;font-size:12px}
+.secondary{background:#26344a}
+.panel{
+ background:#151f32;border:1px solid #293b56;
+ padding:17px;border-radius:15px;margin-bottom:13px
+}
+.panel h3{margin-top:0}
+input,select{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #394b66;background:#0d1729;
+ color:white;margin:7px 0 12px
+}
+.item{
+ padding:13px 0;border-bottom:1px solid #293b56;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px
+}
+.item:last-child{border:0}
+small{color:#aab8ce}
+nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#111b2d;border-top:1px solid #293b56;
+ display:flex;justify-content:space-around;
+ padding:12px 4px;z-index:5
+}
+nav button{
+ background:none;color:#aab8ce;font-size:11px;
+ padding:8px 10px
+}
+nav button.active{color:#48b9ff}
+.page{display:none}
+.page.active{display:block}
+footer{text-align:center;color:#71829c;font-size:10px;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">APACUT <span>MAIDI</span></div>
+ <div class="sub">AI TOOLS MANAGER • CREATOR EDITION</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <div class="welcome">
+  <h2>Selamat Datang, Creator!</h2>
+  <p>Satu tempat untuk mengelola layanan AI favoritmu.
+  Pilih layanan dan mulai berkarya.</p>
+  <small>APACUT MAIDI • VERSION 1.0</small>
+ </div>
+
+ <h3 class="section">LAYANAN AI KAMU</h3>
+ <div class="grid">
+  <div class="card">
+   <div class="symbol">🌊</div>
+   <h3>Muse AI</h3>
+   <p>AI Video Creator</p>
+   <button onclick="openService('muse')">BUKA LAYANAN</button>
+  </div>
+  <div class="card">
+   <div class="symbol">🎬</div>
+   <h3>Google Flow</h3>
+   <p>AI Video Production</p>
+   <button onclick="openService('flow')">BUKA LAYANAN</button>
+  </div>
+  <div class="card">
+   <div class="symbol">✨</div>
+   <h3>Claude AI</h3>
+   <p>AI Assistant</p>
+   <button onclick="openService('claude')">BUKA LAYANAN</button>
+  </div>
+  <div class="card">
+   <div class="symbol">💬</div>
+   <h3>Dola AI</h3>
+   <p>AI Assistant</p>
+   <button onclick="openService('dola')">BUKA LAYANAN</button>
+  </div>
+ </div>
+</section>
+
+<section id="accounts" class="page">
+ <h2>Kelola Akun</h2>
+ <p><small>Atur nama akun untuk setiap layanan AI.</small></p>
+ <div class="panel">
+  <h3>Tambah Akun</h3>
+  <label>Layanan AI</label>
+  <select id="service">
+   <option value="Muse AI">Muse AI</option>
+   <option value="Google Flow">Google Flow</option>
+   <option value="Claude AI">Claude AI</option>
+   <option value="Dola AI">Dola AI</option>
+  </select>
+  <label>Nama akun / identitas</label>
+  <input id="accountName" placeholder="Contoh: Akun utama">
+  <button onclick="addAccount()">SIMPAN AKUN</button>
+ </div>
+ <div class="panel">
+  <h3>Daftar Akun</h3>
+  <div id="accountList"><small>Belum ada akun ditambahkan.</small></div>
+ </div>
+</section>
+
+<section id="settings" class="page">
+ <h2>Lisensi & Setelan</h2>
+ <div class="panel">
+  <h3>APACUT MAIDI</h3>
+  <p><small>AI TOOLS MANAGER</small></p>
+  <div class="item">Versi aplikasi <b>1.0</b></div>
+  <div class="item">Pengembang <b>APACUT MAIDI</b></div>
+  <div class="item">Platform <b>Android / Web</b></div>
+ </div>
+ <div class="panel">
+  <h3>Informasi</h3>
+  <p><small>Aplikasi pengelola akses layanan AI.
+  Setiap layanan menggunakan akun resmi masing-masing.</small></p>
+ </div>
+</section>
+</main>
+
+<footer>© 2026 APACUT MAIDI • ALL RIGHTS RESERVED</footer>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">⌂<br>Beranda</button>
+ <button onclick="showPage('accounts',this)">♙<br>Kelola Akun</button>
+ <button onclick="showPage('settings',this)">⚙<br>Setelan</button>
+</nav>
+
+<script>
+const services={
+ muse:"https://www.meta.ai/",
+ flow:"https://labs.google/fx/tools/flow",
+ claude:"https://claude.ai/",
+ dola:"https://www.dola.com/"
+};
+
+function openService(name){
+ window.open(services[name],"_blank");
+}
+
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+}
+
+let accounts=JSON.parse(localStorage.getItem("apacutAccounts")||"[]");
+
+function renderAccounts(){
+ const list=document.getElementById("accountList");
+ list.innerHTML="";
+ if(!accounts.length){
+  list.innerHTML="<small>Belum ada akun ditambahkan.</small>";
+  return;
+ }
+ accounts.forEach((a,i)=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const name=document.createElement("span");
+  name.textContent=a.service+" — "+a.name;
+  const del=document.createElement("button");
+  del.className="secondary";
+  del.textContent="Hapus";
+  del.onclick=()=>removeAccount(i);
+  div.append(name,del);
+  list.appendChild(div);
+ });
+}
+
+function addAccount(){
+ const service=document.getElementById("service").value;
+ const name=document.getElementById("accountName").value.trim();
+ if(!name){alert("Isi nama akun terlebih dahulu.");return;}
+ accounts.push({service,name});
+ localStorage.setItem("apacutAccounts",JSON.stringify(accounts));
+ document.getElementById("accountName").value="";
+ renderAccounts();
+ alert("Nama akun berhasil disimpan.");
+}
+
+function removeAccount(i){
+ accounts.splice(i,1);
+ localStorage.setItem("apacutAccounts",JSON.stringify(accounts));
+ renderAccounts();
+}
+
+renderAccounts();
+</script>
+</body>
+</html>
+

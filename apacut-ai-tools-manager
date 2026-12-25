@@ -1,0 +1,44 @@
+
+name: Buat APK APACUT AI TOOLS MANAGER
+
+on:
+  push:
+    paths:
+      - 'APACUT_AI_TOOLS_MANAGER_Android_Source.zip'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ambil file proyek
+        uses: actions/checkout@v4
+
+      - name: Siapkan Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Siapkan Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Ekstrak proyek
+        run: |
+          unzip APACUT_AI_TOOLS_MANAGER_Source.zip -d proyek
+          find proyek -name settings.gradle.kts
+
+      - name: Bangun APK
+        run: |
+          cd proyek/APACUT_AI_TOOLS_MANAGER_Android
+          gradle assembleDebug
+
+      - name: Simpan hasil APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: APACUT-AI-TOOLS-MANAGER
+          path: proyek/**/app/build/outputs/apk/debug/app-debug.apk
